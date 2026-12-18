@@ -1,0 +1,53 @@
+Fine-Tuning vs. Prompting vs. RAG
+Prompting / Few-Shot: Give instructions and examples inside the prompt without changing model weights. Best for quick behavior tweaks and low setup effort.
+
+RAG (Retrieval-Augmented Generation): Pull relevant external documents at query time and pass them into context. Best for fresh, private, or changing facts without retraining weights.
+
+Fine-Tuning: Update model weights on curated input–output examples so behavior, style, or structured output becomes native. Best for consistent formatting, specialized domain jargon, or routing/classification tasks—not for injecting constantly changing facts.
+
+Common Fine-Tuning Approaches
+SFT (Supervised Fine-Tuning): Train on (prompt, ideal_response) pairs using next-token cross-entropy loss.
+
+LoRA (Low-Rank Adaptation): Freeze the base model weights and train small low-rank adapter matrices added to attention/MLP layers, cutting trainable parameters and VRAM sharply.
+
+QLoRA: Load the base model in quantized precision (such as 4-bit) and attach LoRA adapters on top so fine-tuning fits on consumer or single-GPU hardware.
+
+Preference Alignment (DPO / RLHF): Train the model to prefer higher-quality or safer responses over weaker alternatives after SFT.
+
+Key Parameters, Attributes, and Methods (Hugging Face + PEFT)
+1. Model & Tokenizer (transformers)
+Common Parameters / Arguments:
+
+pretrained_model_name_or_path: Model ID or local checkpoint path.
+
+torch_dtype / dtype: Precision for weights/compute (e.g., torch.bfloat16).
+
+device_map: Placement strategy across GPUs/CPU (e.g., "auto").
+
+Common Methods & Attributes:
+
+AutoModelForCausalLM.from_pretrained(...) & AutoTokenizer.from_pretrained(...): Load causal LM weights and tokenizer.
+
+model.print_trainable_parameters() (with PEFT): Shows how many parameters are trainable vs. total.
+
+model.save_pretrained(dir) & tokenizer.save_pretrained(dir): Save adapters/weights and tokenizer files.
+
+2. LoRA & Training Config (peft & trl / transformers)
+Common Parameters (LoraConfig):
+
+r: Rank of the low-rank update matrices (e.g., 8, 16, 32).
+
+lora_alpha: Scaling factor controlling adapter update strength.
+
+target_modules: Linear layers to adapt (e.g., ["q_proj", "v_proj"] or all linear layers).
+
+lora_dropout: Dropout rate applied to adapter layers to reduce overfitting.
+
+Common Parameters (SFTConfig / TrainingArguments):
+
+learning_rate: Step size for optimizer updates (typically much smaller than pre-training, e.g., 2e-4 for LoRA or 1e-5–5e-5 for full fine-tuning).
+
+per_device_train_batch_size & gradient_accumulation_steps: Control effective batch size when GPU memory is tight.
+
+num_train_epochs & eval_strategy: Control training passes and validation checks.
+

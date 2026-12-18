@@ -1,0 +1,71 @@
+1. temperature - float - controls randomness
+- higher values means creative answers
+
+2. top_p - float - filters token options.
+
+3. top_k - int - limits token samplings.
+
+4. num_ctx - int - context window size in tokens.
+
+5. repeat_penalty - float - penalty applied to repeated tokens.
+
+6. seed - int - sets random seed for deterministic generation.
+
+7. stop = list[str] - list of stop sequences.
+
+8. model = str - required - gpt-40, gpt-6-astra
+
+9. messages = list[dict] - sentence messages
+
+10. temperature - float - sampling temeprature responses
+
+11. n - int - number of completion choices.
+
+12. stream = True - returns as partial delta chunks
+
+13. stop - str or list[str] - Up to 4 strings where the A will stop generating further tokens.
+
+14. max_tokens - int - max token limit for response.
+
+15. max_completion_tokens - int - Upper limit/generated tokens 
+
+16. presence_penalty - float 
+
+17. frequency_penalty - float 
+
+18. logit_bias - dict 
+
+19. user - str 
+
+20. response_format - dict - {"type":"json_object"}
+
+21. seed - int 
+
+22. tools = list[dict] 
+
+23. tool_choice = auto 
+
+24. model - "gpt-4o-mini
+
+25. messages = [{system}{user}{assistant}]
+
+26. temeprature = controls randomness
+
+27. max_tokens: max output tokens to generate
+
+28. temperature
+29. max_completion_tokens
+30. max_turns - int - no of execution loops
+31. allowed_tools = list[str]
+32. cwd - str 
+33. setting_sources - list[str]
+34. temperature
+35. model - str 
+36. tools = list[dict]
+37. background - bool (deep research tasks)
+38. max_tool_calls - int 
+39. reasoning_effort - str - low, medium, high
+
+40. web_search_call
+41. code_interpreter_call
+42. message

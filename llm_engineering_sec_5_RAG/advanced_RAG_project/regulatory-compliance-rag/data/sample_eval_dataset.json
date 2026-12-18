@@ -1,0 +1,30 @@
+[
+    {
+        "id":"eval_001",
+        "question":"What are the key customer due diligence requirements under RBI KYC directions for low-risk individual customers?",
+        "expected_regulator":"RBI",
+        "expected_keywords":["KYC", "customer due diligence", "low-risk", "verification"],
+        "should_abstain":false
+    },
+    {
+        "id":"eval_002",
+        "question":"What are the disclosure timelines for material events or information under SEBI LODR regulations?",
+        "expected_regulator":"SEBI",
+        "expected_keywords":["disclosure", "material", "LODR", "timeline"],
+        "should_abstain":false
+    },
+    {
+    "id": "eval_003",
+    "question": "What are the conditions for availing Input Tax Credit (ITC) under GST rules?",
+    "expected_regulator": "GST",
+    "expected_keywords": ["input tax credit", "ITC", "invoice", "return"],
+    "should_abstain": false
+  },
+  {
+    "id": "eval_004",
+    "question": "What is the RBI repo rate decision scheduled for Mars colony banking operations in 2027?",
+    "expected_regulator": "RBI",
+    "expected_keywords": [],
+    "should_abstain": true
+  }
+]

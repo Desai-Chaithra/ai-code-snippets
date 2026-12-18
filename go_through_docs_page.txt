@@ -1,0 +1,18 @@
+page 25
+from base,chat,reasonign models: udnerstnstin llm types
+page 37
+connecting to multiple frontier models with apis
+
+page 44
+page 59 openai tools schema
+
+page 97 - key attributes, methods, parameters
+page-104 - encoder models vs vector dbs: openai, bert, chroma and faiss
+page -109 - 3d visualizations with tsne and plotly
+page-115 - concept 3: production readiness - python modules and gradio ui
+page: 144 - advanced rag without langchain
+building baseline models with traditional ML and XGBoost -topic on spreadsheets
+
+random forest XGBoost ensemble modles in sckiit learn
+
+after building first nn model

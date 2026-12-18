@@ -1,0 +1,19 @@
+Quick Commands to Run & Deploy
+Authenticate Modal & create secrets/volume once:
+
+Bash
+modal setup
+modal volume create price-agent-storage
+modal secret create openai-secret OPENAI_API_KEY=sk-...
+modal secret create hf-secret HF_TOKEN=hf_...
+modal secret create pushover-secret PUSHOVER_USER=... PUSHOVER_TOKEN=...
+Run individual entrypoints:
+
+Bash
+modal run modal_setup.py
+modal run agent_and_rag.py
+modal run structured_and_planner.py
+Deploy persistent web UI / functions to Modal:
+
+Bash
+modal deploy gradio_platform.py

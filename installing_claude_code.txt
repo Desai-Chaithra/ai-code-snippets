@@ -1,0 +1,36 @@
+> install claude code globally via npm
+
+> npm install -g @anthropic-ai/claude-code
+
+cd/path/project
+>claude
+
+## one shot CLI commands and piping
+# Run a direct instruction non-interactively
+claude -p "Find all unused imports across the codebase and remove them"
+
+# Pipe log output into Claude for immediate anomaly analysis
+tail -100 system.log | claude -p "Identify the root cause of the error loop"
+
+## programmatic agent deployment
+import asyncio
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async def run_autonomous_agent(task_prompt: str):
+    # Configure agent parameters, workspace bounds, and permissions
+    options = ClaudeAgentOptions(
+        cwd=".",
+        setting_sources=["project"],
+        allowed_tools=["Read", "Write", "Bash", "GlobTool"],
+        max_turns=10
+    )
+    
+    print(f"Launching agent task: {task_prompt}\n")
+    
+    # Asynchronous generator stream handling agent loop messages
+    async for message in query(task_prompt, options=options):
+        if hasattr(message, 'text') and message.text:
+            print(message.text, end="", flush=True)
+
+if __name__ == "__main__":
+    asyncio.run(run_autonomous_agent("Audit the src directory for security vulnerabilities and write a fix report."))

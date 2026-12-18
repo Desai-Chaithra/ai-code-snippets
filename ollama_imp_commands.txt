@@ -1,0 +1,19 @@
+ollama pull llama3.2:3b
+
+ollama run llama3.2:3b
+
+ollama list
+
+ollama stop llama3.2:3b
+
+# Pull model weights locally
+ollama pull llama3.2:3b
+
+# Run an interactive chat session
+ollama run llama3.2:3b
+
+# running via python ollama SDK
+import ollama
+
+Start the Ollama server: ollama serve
+Pull a model: ollama pull llama3.2:3b

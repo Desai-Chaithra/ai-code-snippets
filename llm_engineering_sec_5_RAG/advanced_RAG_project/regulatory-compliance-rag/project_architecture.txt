@@ -1,0 +1,25 @@
+regulatory-compliance-rag/
+├── PROJECT_EXPLANATION.md          # End-to-end architecture, 12-stage mapping, setup & design choices
+├── README.md                       # Quickstart commands and usage guide
+├── requirements.txt                # Pinned Python dependencies
+├── .env.example                    # Environment variable template (API keys, paths, thresholds)
+├── data/
+│   ├── raw_circulars/              # Sample/uploaded RBI, SEBI, and GST circulars (.pdf, .txt, .md)
+│   ├── sample_eval_dataset.json    # Ground-truth Q&A pairs for evaluation runs
+│   └── storage/
+│       ├── chroma_db/              # Persistent ChromaDB vector store
+│       └── telemetry.jsonl         # Logged queries, latencies, scores, and drift records
+├── src/
+│   ├── __init__.py
+│   ├── config.py                   # Central Pydantic settings & stage constants
+│   ├── schemas.py                  # Shared Pydantic models (CircularDoc, Chunk, EvalResult, TraceLog)
+│   ├── stage_01_02_ingest_chunk.py # Stage 1 & 2: Ingestion (PDF/text) + Clause/Table-aware Chunking
+│   ├── stage_03_04_embed_store.py  # Stage 3 & 4: Embedding generation + ChromaDB persistence
+│   ├── stage_05_06_query_retrieve.py # Stage 5 & 6: Query rewriting/expansion + Metadata/Vector Retrieval
+│   ├── stage_07_rerank.py          # Stage 7: Cross-encoder reranking + Superseded/Effective-date boost
+│   ├── stage_08_09_10_synth.py     # Stage 8, 9 & 10: Context Prep + Prompt Augmentation + Cited Generation
+│   ├── stage_11_12_eval_monitor.py # Stage 11 & 12: Faithfulness/Citation Eval + Latency/Drift Monitoring
+│   ├── pipeline.py                 # Orchestrator wiring Stages 1-12 cleanly for UI & CLI
+│   └── app.py                      # Gradio 6 frontend (Ingestion, Compliance Chat, Eval, Monitoring)
+└── tests/
+    └── test_pipeline_smoke.py      # Basic smoke checks for chunking, schemas, and telemetry
